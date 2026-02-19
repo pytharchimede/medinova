@@ -24,5 +24,6 @@ class DatabaseSeeder extends Seeder
 
         //Execute the RoleSeeder to create roles
         $this->call(RoleSeeder::class);
+        $this->call(AdminUserSeeder::class);
     }
 }

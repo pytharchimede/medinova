@@ -13,6 +13,12 @@ class ConsultationController extends Controller
 {
     use AuthorizesRequests;
 
+    public function __construct()
+    {
+        $this->middleware('permission:create consultations')->only(['create', 'store']);
+    }
+
+
     public function create(Patient $patient)
     {
         $this->authorize('view', $patient);

@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('hospital_id')->constrained()->cascadeOnDelete();
             $table->string('patient_code')->unique();
             $table->string('lastname');
             $table->string('firstname');
@@ -21,6 +20,11 @@ return new class extends Migration
             $table->string('phone')->nullable();
             $table->string('profession')->nullable();
             $table->string('residence')->nullable();
+
+            $table->enum('entry_type', ['consultation', 'hospitalisation']);
+
+            $table->foreignId('hospital_id')->constrained()->cascadeOnDelete();
+
             $table->timestamps();
         });
     }

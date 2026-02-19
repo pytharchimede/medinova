@@ -2,6 +2,27 @@
 
 @section('content')
 
+<div class="glass-card mb-4">
+
+    <h5>Accès Rapide</h5>
+
+    <div class="d-flex gap-3 mt-3">
+
+        <a href="{{ route('patients.create') }}" class="btn btn-primary">
+            <i class="fa-solid fa-user-plus me-2"></i>
+            Nouveau Patient
+        </a>
+
+        <a href="{{ route('consultations.create') }}" class="btn btn-success">
+            <i class="fa-solid fa-stethoscope me-2"></i>
+            Nouvelle Consultation
+        </a>
+
+    </div>
+
+</div>
+
+
 <div class="row g-4 mb-4">
 
     <div class="col-md-3">
