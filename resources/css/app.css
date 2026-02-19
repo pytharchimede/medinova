@@ -1,11 +1,319 @@
-@import 'tailwindcss';
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+body {
+    background-color: #F4F7FC;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background-color: #1E3A8A;
+    border: none;
+    border-radius: 8px;
+}
+
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+
+#wrapper {
+    display: flex;
+}
+
+#sidebar-wrapper {
+    width: 220px;
+    transition: all 0.3s ease;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    width: 70px;
+}
+
+#wrapper.toggled .menu-text {
+    display: none;
+}
+
+#page-content-wrapper {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        position: absolute;
+        z-index: 1000;
+        left: -220px;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        left: 0;
+    }
+}
+
+
+/* ===== LOGIN DESIGN ===== */
+
+.auth-bg {
+    background: linear-gradient(135deg, #1E3A8A, #2563EB);
+    min-height: 100vh;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    backdrop-filter: blur(10px);
+}
+
+.auth-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1E3A8A;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+    color: #6B7280;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.btn-auth {
+    background: #1E3A8A;
+    color: white;
+    border-radius: 10px;
+    padding: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-auth:hover {
+    background: #162D6B;
+}
+
+.auth-footer {
+    font-size: 13px;
+}
+
+
+/* ===== HERO BACKGROUND ===== */
+
+.hero-section {
+    background: linear-gradient(
+        rgba(30, 58, 138, 0.85),
+        rgba(37, 99, 235, 0.85)
+    ),
+    url('/images/medical-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+/* Animation fade-in */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards;
+}
+
+.fade-in.delay-1 { animation-delay: 0.3s; }
+.fade-in.delay-2 { animation-delay: 0.6s; }
+.fade-in.delay-3 { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== BACKGROUND GLOBAL ===== */
+
+.dashboard-bg {
+    background: linear-gradient(rgba(20,40,90,0.85), rgba(20,40,90,0.85)),
+                url('/images/hospital-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+    width: 240px;
+    background: rgba(10, 30, 70, 0.85);
+    backdrop-filter: blur(6px);
+    min-height: 100vh;
+    color: white;
+}
+
+.sidebar a {
+    color: #dbeafe;
+    text-decoration: none;
+    display: block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* ===== CARDS ===== */
+
+.glass-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* ===== HEADER ===== */
+
+.top-header {
+    background: linear-gradient(90deg, #1E3A8A, #2563EB);
+    color: white;
+    padding: 15px 30px;
+    font-weight: bold;
+}
+
+
+body {
+    margin:0;
+    font-family: 'Inter', sans-serif;
+    background: #f0f4f9;
+}
+
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg,#1e3a8a,#1e40af);
+    min-height: 100vh;
+    color:white;
+    padding:20px;
+}
+
+.sidebar-header {
+    margin-bottom:30px;
+}
+
+.sidebar-menu {
+    list-style:none;
+    padding:0;
+}
+
+.sidebar-menu li {
+    margin-bottom:15px;
+}
+
+.sidebar-menu a {
+    color:white;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar-menu a:hover {
+    background:rgba(255,255,255,0.15);
+}
+
+.topbar {
+    background: linear-gradient(90deg,#1e3a8a,#2563eb);
+    color:white;
+    padding:15px 30px;
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.95);
+    border-radius:15px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.08);
+    padding:20px;
+}
+
+
+/* ===== GLOBAL BACKGROUND ===== */
+
+.app-bg {
+    background: linear-gradient(rgba(20,40,90,0.85), rgba(20,40,90,0.85)),
+                url('/images/hospital-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+    width: 240px;
+    background: rgba(15, 35, 75, 0.85);
+    backdrop-filter: blur(8px);
+    min-height: 100vh;
+    padding: 20px;
+    color: white;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 12px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ===== TOPBAR ===== */
+
+.topbar {
+    background: linear-gradient(90deg,#1E3A8A,#2563EB);
+    color: white;
+    padding: 15px 30px;
+}
+
+/* ===== GLASS CARD ===== */
+
+.glass-card {
+    background: rgba(255,255,255,0.92);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+
+.user-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+.user-btn:hover {
+    opacity: 0.85;
 }
